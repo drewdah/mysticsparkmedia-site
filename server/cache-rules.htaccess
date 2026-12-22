@@ -1,0 +1,11 @@
+
+# BEGIN site cache rules
+# Pages (and the small data files) are checked with the server on every visit, so a new deploy shows
+# up without a hard refresh. Every file under /assets/ is linked with a ?v= fingerprint that changes
+# when the file does (stamp.py), so those need no rule here.
+<IfModule mod_headers.c>
+<FilesMatch "\.(html|json|xml|webmanifest)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+</IfModule>
+# END site cache rules
